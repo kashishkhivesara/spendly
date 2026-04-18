@@ -24,7 +24,7 @@
         </p>
         <div class="hero-actions hero-actions--centered">
             <a href="{{ url_for('register') }}" class="btn-primary btn--dark">Create free account</a>
-            <a href="#" class="btn-primary btn--dark">See how it works</a>
+            <a href="#" class="btn-primary btn--dark" id="how-it-works-btn">See how it works</a>
         </div>
     </div>
 
@@ -103,5 +103,119 @@
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
+
+<!-- Video modal -->
+<div id="video-modal" class="vmodal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="How Spendly works">
+    <div class="vmodal__backdrop"></div>
+    <div class="vmodal__box">
+        <button class="vmodal__close" aria-label="Close video">&times;</button>
+        <div class="vmodal__video">
+            <iframe
+                id="vmodal-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                title="How Spendly works"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<style>
+.vmodal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+.vmodal.is-open {
+    display: flex;
+}
+.vmodal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+}
+.vmodal__box {
+    position: relative;
+    z-index: 1;
+    width: min(860px, 92vw);
+    background: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+.vmodal__close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.vmodal__close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+.vmodal__video {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
+.vmodal__video iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+}
+</style>
+
+<script>
+(function () {
+    var modal    = document.getElementById('video-modal');
+    var iframe   = document.getElementById('vmodal-iframe');
+    var trigger  = document.getElementById('how-it-works-btn');
+    var closeBtn = modal.querySelector('.vmodal__close');
+    var backdrop = modal.querySelector('.vmodal__backdrop');
+
+    function openModal(e) {
+        e.preventDefault();
+        iframe.src = iframe.dataset.src;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        closeBtn.focus();
+    }
+
+    function closeModal() {
+        iframe.src = '';
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        trigger.focus();
+    }
+
+    trigger.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeModal();
+        }
+    });
+}());
+</script>
 
 {% endblock %}
